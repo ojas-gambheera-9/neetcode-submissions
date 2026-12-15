@@ -1,0 +1,15 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        if len(s) == 1:
+            return False
+        stack = []
+        d = {'[' : ']', '(':')', '{':'}'}
+        for i in s:
+            if i in d:
+                stack.append(i)
+            else:
+                if not stack:
+                    return False
+                if d[stack.pop()] != i:
+                    return False
+        return not stack
